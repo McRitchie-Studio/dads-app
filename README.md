@@ -13,6 +13,7 @@ one Heroku Eco dyno for about $5 a month.
 |-------|-------|
 | The photo list (number, size, alt text) | `app/models/photo.rb` — a plain `Data` class; there is no database |
 | The photos (compressed, metadata stripped) | `app/assets/images/photos/greig1..10.jpg`, plus smaller `greigN-640w.jpg` / `greigN-1200w.jpg` copies of the wide ones |
+| The untouched originals (archive copy, not served, kept out of the slug) | `originals/greig1..10.jpg` |
 | The page | `app/views/slideshow/index.html.erb` at `/` |
 | The behavior | `app/javascript/slideshow.js` (plain ES module through importmap) |
 | The look | `app/assets/stylesheets/application.css` (plain CSS) |
