@@ -1,5 +1,6 @@
 # The ten photos from the 2015 Christmas gift (amcritchie/grieg_mcritchie),
 # in their original order. There is no database: this list IS the data.
+# The untouched originals sit in originals/ (not served); re-export from there.
 #
 # width/height are the pixel sizes of the files in app/assets/images/photos,
 # so the browser reserves each photo's box before it loads. PhotoTest reads

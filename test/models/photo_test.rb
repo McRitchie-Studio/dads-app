@@ -2,6 +2,7 @@ require "test_helper"
 
 class PhotoTest < ActiveSupport::TestCase
   PHOTO_DIR = Rails.root.join("app/assets/images")
+  ORIGINALS_DIR = Rails.root.join("originals")
 
   test "there are ten photos numbered one to ten in order" do
     assert_equal (1..10).to_a, Photo.all.map(&:number)
@@ -55,6 +56,19 @@ class PhotoTest < ActiveSupport::TestCase
       assert_in_delta photo.height * variant.width / photo.width.to_f, height, 1, "#{variant.filename} aspect ratio"
       assert_operator path.size, :<, PHOTO_DIR.join(photo.filename).size, "#{variant.filename} is no lighter than the original"
     end
+  end
+
+  test "every photo keeps its untouched original, same aspect ratio as the served copy" do
+    Photo.all.each do |photo|
+      path = ORIGINALS_DIR.join("greig#{photo.number}.jpg")
+      assert path.file?, "missing originals/greig#{photo.number}.jpg"
+      width, height = jpeg_size(path)
+      assert_in_delta photo.height * width / photo.width.to_f, height, 2, "originals/greig#{photo.number}.jpg is not the same photo"
+    end
+  end
+
+  test "the originals stay out of the Heroku slug" do
+    assert_includes Rails.root.join(".slugignore").read.lines.map(&:strip), "/originals"
   end
 
   private
